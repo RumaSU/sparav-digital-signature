@@ -584,12 +584,21 @@ class Finalize extends Component
             }
             $ext = str_contains(strtolower($drawing->mime_type ?? ''), 'jpeg') ? 'JPG' : 'PNG';
 
+            $stampW = (float) $signInfo['qrSize']['width'];
+            $stampH = (float) $signInfo['qrSize']['height'];
+            $maxW = max(10.0, (float) $this->pdf->getPageWidth() - (float) $signInfo['x'] - 5);
+            if ($stampW > $maxW) {
+                $ratio = $maxW / $stampW;
+                $stampW = $maxW;
+                $stampH *= $ratio;
+            }
+
             $this->pdf->Image(
                 '@' . $binary,
                 $signInfo['x'],
                 $signInfo['y'],
-                $signInfo['qrSize']['width'],
-                $signInfo['qrSize']['height'],
+                $stampW,
+                $stampH,
                 $ext
             );
 
@@ -597,7 +606,7 @@ class Finalize extends Component
             $this->pdf->Image(
                 $qrImage['imgData'],
                 $signInfo['x'],
-                $signInfo['y'] + $signInfo['qrSize']['height'] + 2,
+                $signInfo['y'] + $stampH + 2,
                 $qrSizeMm,
                 $qrSizeMm,
                 strtoupper($qrImage['extension'])
