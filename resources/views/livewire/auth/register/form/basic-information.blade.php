@@ -220,7 +220,7 @@
                                     if (! input.value) return;
                                     
                                     const rawDate = new Date(input.value);
-                                    const day = rawDate.getDate(); const month = rawDate.toLocaleString('default', { month: 'long' }); const year = rawDate.getFullYear();
+                                    const day = rawDate.getDate(); const month = rawDate.toLocaleString('en-US', { month: 'long' }); const year = rawDate.getFullYear();
                                     input.value = `${day} ${month}, ${year}`;
                                     
                                     input.dispatchEvent(new Event('input', { bubbles: true }));
