@@ -77,7 +77,7 @@
                                     <p>Signed by {{ auth()->user()->userPersonal->fullname }}</p>
                                 </div>
                                 <div class="textDetailTime text-slate-400 text-[0.675rem] leading-[1rem]">
-                                    <p>{{ \Carbon\Carbon::now() }}</p>
+                                    <p>{{ \Carbon\Carbon::parse($default_signature->signature->created_at ?? $default_signature->paraf->created_at ?? now())->timezone(session()->get('timezone') ?? 'Asia/Jakarta')->format('d M Y H:i') }}</p>
                                 </div>
                             </div>
                         </div>
@@ -87,7 +87,7 @@
                                     <p>Signed by {{ auth()->user()->userPersonal->fullname }}</p>
                                 </div>
                                 <div class="textDetailTime text-slate-400 text-[0.675rem] leading-[1rem]">
-                                    <p>{{ \Carbon\Carbon::now() }}</p>
+                                    <p>{{ \Carbon\Carbon::parse($default_signature->signature->created_at ?? $default_signature->paraf->created_at ?? now())->timezone(session()->get('timezone') ?? 'Asia/Jakarta')->format('d M Y H:i') }}</p>
                                 </div>
                             </div>
                         </div>
