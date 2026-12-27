@@ -3,17 +3,17 @@
     <div class="homeHeaderDashboard">
         <a href="{{ route('app.dashboard.home') }}" class="hrefHomeDashboard block" wire:navigate>
             <div class="cHrefHomeDashboard flex items-center gap-4">
-                <div class="icnHomeDashboard">
+                {{-- <div class="icnHomeDashboard">
                     <img src="{{ asset('main/icon/logo.png') }}" alt="" class="object-center object-cover size-14">
-                </div>
+                </div> --}}
                 {{-- <div class="txHomeDashboard poppins-semibold text-[#FFD700]"> --}}
                 <div class="txHomeDashboard -space-y-1.5">
-                    <div class="mainTitleApp poppins-semibold">
-                        <h1>Digital Signature</h1>
+                    <div class="mainTitleApp poppins-semibold text-2xl">
+                        <h1>Paravue</h1>
                     </div>
-                    <div class="additionalTitleApp text-sm">
+                    {{-- <div class="additionalTitleApp text-sm">
                         <p>Lorem Ipsum</p>
-                    </div>
+                    </div> --}}
                 </div>
             </div>
         </a>

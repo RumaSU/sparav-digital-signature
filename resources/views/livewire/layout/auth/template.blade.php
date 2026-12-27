@@ -47,7 +47,7 @@
             
             <div class="headerApp px-6 py-8">
                 <div class="txHeader text-xl">
-                    <p class="font-semibold">Digital Signature</p>
+                    <p class="font-semibold">Paravue</p>
                 </div>
             </div>
             
