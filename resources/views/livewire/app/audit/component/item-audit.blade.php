@@ -20,6 +20,38 @@
         
         $outputMainDescription = strtolower($audit->event_type) . " " . strtolower($audit->category);
         $outputMainDescription = str_replace('_', ' ', $outputMainDescription);
+
+        $agentRaw = $metadata['agent'] ?? '';
+        $agentShort = '';
+        if ($agentRaw) {
+            $browser = 'Unknown browser';
+            if (preg_match('/Edg\/(\d+)/', $agentRaw, $m)) {
+                $browser = 'Edge ' . $m[1];
+            } elseif (preg_match('/Chrome\/(\d+)/', $agentRaw, $m)) {
+                $browser = 'Chrome ' . $m[1];
+            } elseif (preg_match('/Firefox\/(\d+)/', $agentRaw, $m)) {
+                $browser = 'Firefox ' . $m[1];
+            } elseif (preg_match('/Version\/(\d+).*Safari/', $agentRaw, $m)) {
+                $browser = 'Safari ' . $m[1];
+            }
+
+            $os = '';
+            if (preg_match('/Windows NT 10/', $agentRaw)) {
+                $os = 'Windows 10';
+            } elseif (str_contains($agentRaw, 'Windows')) {
+                $os = 'Windows';
+            } elseif (str_contains($agentRaw, 'Android')) {
+                $os = 'Android';
+            } elseif (preg_match('/iPhone|iPad/', $agentRaw)) {
+                $os = 'iOS';
+            } elseif (str_contains($agentRaw, 'Mac OS X')) {
+                $os = 'macOS';
+            } elseif (str_contains($agentRaw, 'Linux')) {
+                $os = 'Linux';
+            }
+
+            $agentShort = trim($browser . ($os ? ' · ' . $os : ''));
+        }
     @endphp
     
     <div class="audit-event flex items-center gap-2 text-gray-800">
@@ -54,7 +86,7 @@
                     {{ !empty($metadata['ip']) ? $metadata['ip'] . ',' : '' }}
                 </span>
                 <span>
-                    {{ !empty($metadata['agent']) ? $metadata['agent'] : '' }}
+                    {{ $agentShort }}
                 </span>
             </p>
         </div>
