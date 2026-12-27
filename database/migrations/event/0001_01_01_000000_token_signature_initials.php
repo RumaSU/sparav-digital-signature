@@ -26,18 +26,19 @@ return new class extends Migration
 
         //     DELIMITER ;
         // ');
-        DB::statement(
-            'DROP EVENT IF EXISTS e_delete_token_signature_initials'
-        );
-        DB::statement('
-            CREATE EVENT e_delete_token_signature_initials
-                ON SCHEDULE EVERY 25 MINUTE
-            DO
-            BEGIN
-                DELETE FROM token_signature_initial WHERE expired_at < CONVERT_TZ(NOW(), @@session.time_zone, "+00:00");
-                DELETE FROM token_signature_initial WHERE is_used = TRUE;
-            END ;
-        ');
+        DB::statement('DROP EVENT IF EXISTS e_delete_token_signature_initials');
+
+        if (Schema::hasTable('token_signature_initial')) {
+            DB::statement('
+                CREATE EVENT e_delete_token_signature_initials
+                    ON SCHEDULE EVERY 25 MINUTE
+                DO
+                BEGIN
+                    DELETE FROM token_signature_initial WHERE expired_at < CONVERT_TZ(NOW(), @@session.time_zone, "+00:00");
+                    DELETE FROM token_signature_initial WHERE is_used = TRUE;
+                END ;
+            ');
+        }
     }
 
     /**

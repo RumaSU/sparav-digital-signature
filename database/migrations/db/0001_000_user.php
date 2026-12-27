@@ -161,7 +161,7 @@ return new class extends Migration
                 // $table->ipAddress('ip_address')->nullable(); // opsional
                 $table->string('ip_address')->nullable(); // opsional
                 $table->timestamp('last_used_at')->useCurrent();
-                $table->timestamp('expired_at')->default(DB::raw('DATE_ADD(CURRENT_TIMESTAMP, INTERVAL 30 DAY)'));
+                $table->timestamp('expires_at')->default(DB::raw('(DATE_ADD(CURRENT_TIMESTAMP, INTERVAL 30 DAY))'));
 
                 $table->timestamps();
                 

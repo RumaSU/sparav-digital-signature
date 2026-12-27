@@ -25,14 +25,14 @@ return new class extends Migration
                 $table->string('extension');
                 $table->string('mime_type')->nullable();
                 $table->unsignedInteger('size_byte');
-                
+
                 // $table->char('hash_row', 172);
                 // $table->string('hash_type', 25);
-                
+
                 $table->timestamps();
             });
         }
-        
+
         if (! Schema::hasTable('files_documents')) {
             Schema::create('files_documents', function (Blueprint $table) {
                 $table->uuid('id_file_document')->primary();

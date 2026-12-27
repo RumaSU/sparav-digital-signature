@@ -28,7 +28,6 @@ return new class extends Migration
                 $table->timestamps();
                 
                 $table->index('owner_id');
-                $table->index('file_path');
             });
         }
         
@@ -39,6 +38,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('document');
+        Schema::dropIfExists('files_document');
     }
 };
