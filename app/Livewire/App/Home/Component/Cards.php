@@ -49,7 +49,9 @@ class Cards extends Component
         $user = Auth::user();
         
         $this->certificate_info = CertService::handler()->getLatestCertificateUser($user->id_user);
-        $this->certificate_status = CertService::handler()->isCertificateValid($this->certificate_info->id_certificate);
+        if (! empty($this->certificate_info)) {
+            $this->certificate_status = CertService::handler()->isCertificateValid($this->certificate_info->id_certificate);
+        }
         
     }
     

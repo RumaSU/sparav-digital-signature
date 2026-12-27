@@ -89,19 +89,24 @@
     @endforeach
     
     @php
+        $hasCertificate = ! empty($certificate_info);
         $background = $certificate_status
             ? 'from-[#004DA6] to-[#1E76DA]'
             : 'from-[#676767] to-[#272727]';
-        $additional_info = $certificate_status
-            ? 'Active'
-            : 'Not Active';
-        $description = $certificate_status
-            ? 'Your certificate is active and ready for signing documents.'
-            : 'Generate a valid certificate to enable digital signing of documents.';
+        $additional_info = ! $hasCertificate
+            ? 'Not Available'
+            : ($certificate_status ? 'Active' : 'Expired');
+        if (! $hasCertificate) {
+            $description = 'No certificate found yet. A self-signed certificate is generated automatically after registration.';
+        } elseif ($certificate_status) {
+            $description = 'Your self-signed certificate is valid and ready for signing documents. Valid until ' . date('d M Y', strtotime($certificate_info->valid_to)) . '.';
+        } else {
+            $description = 'Your certificate has expired. Please renew to continue signing documents. Expired on ' . date('d M Y', strtotime($certificate_info->valid_to)) . '.';
+        }
     @endphp
     
     <div 
-        class="item-card-user-info px-4 py-3 bg-gradient-to-tr from-[#004DA6] to-[#1E76DA] text-white rounded-xl shadow-md shadow-black/40 w-full sm:w-80" 
+        class="item-card-user-info px-4 py-3 bg-gradient-to-tr {{ $background }} text-white rounded-xl shadow-md shadow-black/40 w-full sm:w-80" 
         data-card-info="Certificate">
         <div class="content-item-card-user-info">
             
