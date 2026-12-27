@@ -44,7 +44,7 @@ return new class extends Migration
 
         Schema::table('documents_file', function (Blueprint $table) {
             $table->foreign('id_document_version', 'fk_docfile_ver')->references('id_document_version')->on('documents_versions')->onDelete('cascade');
-            $table->foreign('id_file_document', 'fk_docfile_file')->references('id_file_document')->on('files_document')->onDelete('cascade');
+            $table->foreign('id_file_document', 'fk_docfile_file')->references('id_file_document')->on('files_documents')->onDelete('cascade');
         });
 
         Schema::table('documents_audit_logs', function (Blueprint $table) {
