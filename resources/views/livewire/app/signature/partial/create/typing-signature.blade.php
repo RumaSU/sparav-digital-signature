@@ -387,6 +387,20 @@
                         if (value.length >= rule.maxValue) return $element.val(value.slice(0, rule.maxValue));
                         
                         this.updateTypeCanvas(valueUpdate, inputType);
+
+                        if (inputType === 'signature' && value) {
+                            const $root = $jq(this.$root);
+                            const $paraf = $root.find('input[data-input-type="paraf"]');
+                            if ($paraf.length && !$paraf.val()) {
+                                const initials = value.trim().split(/\s+/).filter(Boolean).map(w => w[0]).join('').toUpperCase().slice(0, 10);
+                                if (initials) {
+                                    $paraf.val(initials);
+                                    this.typeSignature.find(x => x.key === 'paraf').value = initials;
+                                    this.updateTypeCanvas(initials, 'paraf');
+                                }
+                            }
+                        }
+
                         this.checkNewType();
                     },
                     
