@@ -238,6 +238,32 @@
                             </div>
                             
                             @php
+                                $isSelfSigned = isset($signature['cert']['issuer'], $signature['cert']['subject']) && $signature['cert']['issuer'] == $signature['cert']['subject'];
+                            @endphp
+                            @if ($isSelfSigned)
+                            <div class="item-info flex items-center gap-2 bg-gray-200">
+                                <div class="icon-item-info size-12 flex items-center justify-center bg-orange-400">
+                                    <div class="icon text-2xl text-gray-800">
+                                        <i class="fas fa-certificate"></i>
+                                    </div>
+                                </div>
+                                <div class="detail-item-info flex-grow grid grid-cols-2">
+                                    <div class="label-item-info">
+                                        <div class="text">
+                                            <p>Certificate</p>
+                                        </div>
+                                    </div>
+                                    <div class="value-item-info">
+                                        <div class="text">
+                                            <p>Self-signed certificate</p>
+                                            <p class="text-xs text-gray-600">Signer identity not confirmed — this certificate was issued by the signer themselves.</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            @endif
+
+                            @php
                                 $time = $signature['signingTime'];
                                 $timezone = $signature['timezone'];
                                 $timezone = trim($timezone, "'");
