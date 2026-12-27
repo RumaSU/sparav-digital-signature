@@ -24,6 +24,7 @@ class Signed extends Model
         'id_document',
         'id_document_signature',
         'id_certificate',
+        'filename',
         'signed_at'
     ];
     protected function casts(): array

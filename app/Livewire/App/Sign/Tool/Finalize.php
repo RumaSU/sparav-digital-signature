@@ -183,13 +183,8 @@ class Finalize extends Component
             ->first()
             ->status;
         
-        ModelUtils::createInstanceModel(\App\Models\Documents\SignaturesStatus::class)
-            ->where('id_document_signature', '=', $document_signature->id_document_signature)
-            ->update([
-                'status' => Status::COMPLETED->value,
-                'status_changed' => Carbon::now()
-            ]);
-        
+        // status is updated after signed records are created
+
         
         usleep(75 * 1000);
         $timeFinalizedSigned = Carbon::now();
@@ -201,6 +196,7 @@ class Finalize extends Component
                 'id_document' => $this->id_document,
                 'id_document_signature' => $document_signature->id_document_signature,
                 'id_certificate' => $this->certificate->id_certificate,
+                'filename' => $newFilenameExtension,
                 'signed_at' => Carbon::now()
             ]
         );
@@ -232,7 +228,15 @@ class Finalize extends Component
                 'identifier' => $identifier,
             ]
         );
-        
+
+        ModelUtils::createInstanceModel(\App\Models\Documents\SignaturesStatus::class)
+            ->where('id_document_signature', '=', $document_signature->id_document_signature)
+            ->update([
+                'status' => Status::COMPLETED->value,
+                'status_changed' => Carbon::now()
+            ]);
+        $timeModifiedDocumentStatus = Carbon::now();
+
         $payload = [];
         $payload[] = [
             'id_document_audit_log' => ModelUtils::generateNewUuid(\App\Models\Audit\Document::class),
