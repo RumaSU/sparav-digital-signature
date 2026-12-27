@@ -22,7 +22,7 @@
         
         @if ($is_found)
             
-            @livewire("app.audit.verify.show", ['id_document' => $id_document, 'lazy' => true])
+            @livewire("app.audit.verify.show", ['id_document' => $id_document, 'identifier' => $identifier])
             
         @else
             

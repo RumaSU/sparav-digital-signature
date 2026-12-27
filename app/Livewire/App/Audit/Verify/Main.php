@@ -13,7 +13,7 @@ class Main extends Component
     public $can_access;
     public bool $is_found = false;
     public $id_document;
-    public $idenfier;
+    public $identifier;
     
     
     public function mount($identifier) {
@@ -34,7 +34,7 @@ class Main extends Component
         
         $this->is_found = true;
         $this->id_document = $signed->id_document;
-        $this->idenfier = $identifier;
+        $this->identifier = $identifier;
     }
     
     
