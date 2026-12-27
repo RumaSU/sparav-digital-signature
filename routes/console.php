@@ -8,7 +8,3 @@ use Illuminate\Support\Facades\Log;
 Artisan::command('inspire', function () {
     $this->comment(Inspiring::quote());
 })->purpose('Display an inspiring quote');
-
-Schedule::call(function() {
-    Log::debug('Testing schedule');
-})->cron("*/1 * * * *");

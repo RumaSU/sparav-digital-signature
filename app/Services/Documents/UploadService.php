@@ -77,10 +77,6 @@ class UploadService {
                 $this->save();
                 // static::saveNewDocuments($file, $this->request);
                 
-                // testing save
-                $file->storeAs('uploads/documents', $file->getClientOriginalName(), 'local');
-                // save
-                
                 $result = RequestUtils::createJsonResponse([
                     'status' => 'success',
                     'processing' => true,

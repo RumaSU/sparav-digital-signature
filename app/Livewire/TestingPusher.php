@@ -20,7 +20,6 @@ class TestingPusher extends Component
     public function handleIncomingMessage($payload)
     {
         $this->message = 'memek';
-        dump($payload);
     }
     
     #[Attributes\Layout('livewire.layout.dashboard.template')]

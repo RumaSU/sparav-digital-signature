@@ -33,7 +33,7 @@ class Main extends Component
     public $pageActive;
     #[Attributes\On('MailPageSpa')]
     public function MailPageSpa($dataPage) {
-        dump($dataPage);
+        // dump($dataPage);
         // $this->search = "Test";
         // $this->js("alert('anjg')");
     }
