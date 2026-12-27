@@ -79,7 +79,7 @@ class Finalize extends Component
         $identifier = $this->generateIdentifier($event['id_signature_type'], $token);
         $qrImage = $this->generateQrImage($identifier);
         
-        $this->applySignatureVisual($event['sign_info'], $qrImage);
+        $this->applySignatureVisual($event['sign_info'], $qrImage, $event['id_signature_type'] ?? null);
         $this->applyMetadata($identifier, $request);
         
         usleep(75 * 1000);
@@ -560,12 +560,52 @@ class Finalize extends Component
         // return compact('extension', 'imgData');
     }
     
-    protected function applySignatureVisual($signInfo, $qrImage) {
+    protected function applySignatureVisual($signInfo, $qrImage, $idSignatureType = null) {
         $this->streamStep('Apply Signature', 'Applying signature to document');
         if ($this->totalPage > 1) {
             $this->pdf->setPage($signInfo['page']);
         }
-        
+
+        $drawing = $idSignatureType
+            ? ModelUtils::createInstanceModel(\App\Models\Signatures\SignatureDrawings::class)
+                ->query()
+                ->where('id_signature_type', '=', $idSignatureType)
+                ->where('variant', '=', \App\Enums\Signatures\Variant::ORIGINAL->value)
+                ->first()
+            : null;
+
+        if ($drawing && !empty($drawing->base64_data)) {
+            $rawBase64 = (string) $drawing->base64_data;
+            if (str_starts_with($rawBase64, 'data:')) {
+                $commaPos = strpos($rawBase64, ',');
+                $binary = base64_decode($commaPos !== false ? substr($rawBase64, $commaPos + 1) : $rawBase64);
+            } else {
+                $binary = base64_decode($rawBase64);
+            }
+            $ext = str_contains(strtolower($drawing->mime_type ?? ''), 'jpeg') ? 'JPG' : 'PNG';
+
+            $this->pdf->Image(
+                '@' . $binary,
+                $signInfo['x'],
+                $signInfo['y'],
+                $signInfo['qrSize']['width'],
+                $signInfo['qrSize']['height'],
+                $ext
+            );
+
+            $qrSizeMm = 18;
+            $this->pdf->Image(
+                $qrImage['imgData'],
+                $signInfo['x'],
+                $signInfo['y'] + $signInfo['qrSize']['height'] + 2,
+                $qrSizeMm,
+                $qrSizeMm,
+                strtoupper($qrImage['extension'])
+            );
+
+            return;
+        }
+
         $this->pdf->Image(
             $qrImage['imgData'],
             $signInfo['x'],

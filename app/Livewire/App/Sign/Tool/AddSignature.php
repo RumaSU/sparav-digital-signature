@@ -116,14 +116,14 @@ class AddSignature extends Component
             return $this->notify('danger', 'Signature not found', 'Please check the signature type ID');
         }
         
-        $data = "placeholder;{$id}";
-        
-        $qr = new EndroidServices($data);
-        $result = $qr->write('png');
-        
+        $rawBase64 = (string) $drawing->base64_data;
+        $base64 = str_starts_with($rawBase64, 'data:')
+            ? $rawBase64
+            : 'data:' . ($drawing->mime_type ?: 'image/png') . ';base64,' . $rawBase64;
+
         $this->dispatch('update_pdf_sign_add', [
-            'base64' => $result->getDataUri(),
-            'mime' => $result->getMimeType(),
+            'base64' => $base64,
+            'mime' => $drawing->mime_type ?: 'image/png',
             'page' => $event['page'] ?? 1,
             'x' => $event['x'] ?? 0.5,
             'y' => $event['y'] ?? 0.5,
