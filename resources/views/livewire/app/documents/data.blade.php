@@ -14,7 +14,7 @@
                         
                         $ownerName = \App\Utils\ModelUtils::createInstanceQuery('user_personal')->where('id_user', '=', $item->owner_id)->first()->fullname ?? 'Not found';
                         // $timestamp = \Carbon\Carbon::create($item->created_at)->format('d M, Y - H:m:s');
-                        $timestamp = \Carbon\Carbon::create($item->created_at)->timezone(session()->get('timezone'))->format('d M, Y - H:m:s');
+                        $timestamp = \Carbon\Carbon::create($item->created_at)->timezone(session()->get('timezone'))->format('d M Y - H:i:s');
                         
                         $isNew = \Carbon\Carbon::create($item->created_at)->diffInMinutes() < 1;
                         
@@ -52,7 +52,7 @@
                                 <div class="nameDocuments">
                                     <a href="#" class="hrefDocument flex-grow">
                                         <div class="textName font-semibold hover:text-blue-600 line-clamp-2">
-                                            <p>{{ $item->name }}</p>
+                                            <p>{{ $item->name }}{{ isset($item->name_version) && (int) $item->name_version > 1 ? ' [' . ((int) $item->name_version - 1) . ']' : '' }}</p>
                                         </div>
                                     </a>
                                 </div>
@@ -76,15 +76,9 @@
                                             </div>
                                         </div>
                                         <div class="infoActiviyDocuments flex items-center gap-1">
-                                            <div class="lastActivityDocument flex items-center gap-2 bg-gray-200 rounded-lg px-4 py-1.5 size-fit group/itemActivity cursor-defaul select-none">
-                                                <div class="iconActivity text-xs">
-                                                    <i class="fas fa-plus"></i>
-                                                </div>
+                                            <div class="lastActivityDocument flex items-center gap-2 bg-gray-200 rounded-lg px-4 py-1.5 size-fit cursor-default select-none">
                                                 <div class="textActivity text-xs">
-                                                    <p>Created at</p>
-                                                </div>
-                                                <div class="timeActivity text-xs hidden group-hover/itemActivity:block font-semibold">
-                                                    <p>{{ $timestamp }}</p>
+                                                    <p>Created {{ $timestamp }}</p>
                                                 </div>
                                             </div>
                                         </div>
@@ -109,21 +103,17 @@
                                 <div class="contentActionDocuments flex items-center gap-1">
                                     <button 
                                         type="button"
-                                        class="item-actionDocuments flex items-center relative group" 
+                                        class="item-actionDocuments flex flex-col items-center relative group" 
                                         aria-label="Action Signature"
                                         wire:click="actionSign('{{ $item->id_document }}')"
                                         wire:loading.attr='disabled'
                                         >
-                                        <div role="button" tabindex="0" class="actionDocuments size-10 flex items-center justify-center rounded-lg group-hover:bg-blue-100">
+                                        <div role="button" tabindex="0" class="actionDocuments size-8 flex items-center justify-center rounded-lg group-hover:bg-blue-100">
                                             <div class="actionIcon text-gray-600 group-hover:text-blue-600 group-hover:contrast-200">
                                                 <i class="fas fa-signature text-xl"></i>
                                             </div>
                                         </div>
-                                        <div class="actionTooltip px-2 py-0.5 rounded-md absolute bg-white bottom-[105%] left-1/2 -translate-x-1/2 hidden group-hover:block shadow-sm shadow-black/40">
-                                            <div class="textTooltip  text-xs">
-                                                <p>Signature</p>
-                                            </div>
-                                        </div>
+                                        <span class="text-[10px] leading-tight text-gray-600 group-hover:text-blue-600">Sign</span>
                                     </button>
                                     {{-- <div class="item-actionDocuments flex items-center relative group" aria-label="Action Info">
                                         <div role="button" tabindex="0" class="actionDocuments size-10 flex items-center justify-center rounded-lg group-hover:bg-gray-100">
@@ -139,54 +129,42 @@
                                     </div> --}}
                                     <a 
                                         href="{{ route('app.documents.audit', ['id' => $item->id_document]) }}"
-                                        class="item-actionDocuments flex items-center relative group" 
-                                        aria-label="Action Signature"
+                                        class="item-actionDocuments flex flex-col items-center relative group" 
+                                        aria-label="Action Audit"
                                         target="_blank" rel="noopener noreferrer"
                                         >
-                                        <div role="button" tabindex="0" class="actionDocuments size-10 flex items-center justify-center rounded-lg group-hover:bg-blue-100">
+                                        <div role="button" tabindex="0" class="actionDocuments size-8 flex items-center justify-center rounded-lg group-hover:bg-blue-100">
                                             <div class="actionIcon text-gray-600 group-hover:text-blue-600 group-hover:contrast-200">
                                                 <i class="fas fa-gavel text-xl"></i>
                                             </div>
                                         </div>
-                                        <div class="actionTooltip px-2 py-0.5 rounded-md absolute bg-white bottom-[105%] left-1/2 -translate-x-1/2 hidden group-hover:block shadow-sm shadow-black/40">
-                                            <div class="textTooltip  text-xs">
-                                                <p>Audit</p>
-                                            </div>
-                                        </div>
+                                        <span class="text-[10px] leading-tight text-gray-600 group-hover:text-blue-600">Audit</span>
                                     </a>
                                     <a 
                                         href="{{ route('drive.files.entity_document', ['token' => $file_token->token]) }}"
-                                        class="item-actionDocuments flex items-center relative group" 
-                                        aria-label="Action Signature"
+                                        class="item-actionDocuments flex flex-col items-center relative group" 
+                                        aria-label="Action View"
                                         target="_blank" rel="noopener noreferrer"
                                         >
-                                        <div role="button" tabindex="0" class="actionDocuments size-10 flex items-center justify-center rounded-lg group-hover:bg-blue-100">
+                                        <div role="button" tabindex="0" class="actionDocuments size-8 flex items-center justify-center rounded-lg group-hover:bg-blue-100">
                                             <div class="actionIcon text-gray-600 group-hover:text-blue-600 group-hover:contrast-200">
                                                 <i class="fas fa-eye text-xl"></i>
                                             </div>
                                         </div>
-                                        <div class="actionTooltip px-2 py-0.5 rounded-md absolute bg-white bottom-[105%] left-1/2 -translate-x-1/2 hidden group-hover:block shadow-sm shadow-black/40">
-                                            <div class="textTooltip  text-xs">
-                                                <p>View</p>
-                                            </div>
-                                        </div>
+                                        <span class="text-[10px] leading-tight text-gray-600 group-hover:text-blue-600">View</span>
                                     </a>
                                     <a 
                                         href="{{ route('drive.files.download_entity_document', ['token' => $file_token->token]) }}"
-                                        class="item-actionDocuments flex items-center relative group" 
-                                        aria-label="Action Signature"
+                                        class="item-actionDocuments flex flex-col items-center relative group" 
+                                        aria-label="Action Download"
                                         target="_blank" rel="noopener noreferrer"
                                         >
-                                        <div role="button" tabindex="0" class="actionDocuments size-10 flex items-center justify-center rounded-lg group-hover:bg-blue-100">
+                                        <div role="button" tabindex="0" class="actionDocuments size-8 flex items-center justify-center rounded-lg group-hover:bg-blue-100">
                                             <div class="actionIcon text-gray-600 group-hover:text-blue-600 group-hover:contrast-200">
                                                 <i class="fas fa-download text-xl"></i>
                                             </div>
                                         </div>
-                                        <div class="actionTooltip px-2 py-0.5 rounded-md absolute bg-white bottom-[105%] left-1/2 -translate-x-1/2 hidden group-hover:block shadow-sm shadow-black/40">
-                                            <div class="textTooltip  text-xs">
-                                                <p>Download</p>
-                                            </div>
-                                        </div>
+                                        <span class="text-[10px] leading-tight text-gray-600 group-hover:text-blue-600">Download</span>
                                     </a>
                                     
                                     {{-- <div class="item-actionDocuments flex items-center relative group" aria-label="Action Delete">

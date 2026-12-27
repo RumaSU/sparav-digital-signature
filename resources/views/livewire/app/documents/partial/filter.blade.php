@@ -298,40 +298,12 @@
             </div>
         </div>
         
-        <div class="ctr-rghtFilterDocumentsDashboard">
+        <div class="ctr-rghtFilterDocumentsDashboard"
+            x-data="{ total: 0 }"
+            x-init="const upd = () => { total = document.querySelectorAll('.itemDocuments').length; }; upd(); const listEl = document.querySelector('.cListDocumentsApp'); if (listEl) { new MutationObserver(upd).observe(listEl, { childList: true, subtree: true }); }">
             <div class="cRghtFilterDocumentsDashboard flex items-center gap-4">
-                <div class="numOfPaginateDocumentsDashboard text-xs inline-flex gap-1 text-[#7D7D7D]">
-                    <div class="minNumActivePaginate">
-                        <p>{$num1}</p>
-                    </div>
-                    -
-                    <div class="maxNumActivePaginate">
-                        <p>{$num2}</p>
-                    </div>
-                    of
-                    <div class="ofMaxNumPaginateDocumentsDashboard">
-                        <p>${num3}</p>
-                    </div>
-                </div>
-                <div class="act-paginateDocumentsDashboard flex gap-2">
-                    <div class="act-leftPaginateDocumentsDashboard">
-                        <button class="btnAct-paginateDocumentsDashboard rounded-full hover:bg-[#D9D9D9]">
-                            <div class="cBtnAct-paginateDocumentsDashboard size-8  flex items-center justify-center">
-                                <div class="icn text-[#3D3D3D]">
-                                    <i class="fas fa-chevron-left"></i>
-                                </div>
-                            </div>
-                        </button>
-                    </div>
-                    <div class="act-rghtPaginateDocumentsDashboard">
-                        <button class="btnAct-paginateDocumentsDashboard rounded-full hover:bg-[#D9D9D9]">
-                            <div class="cBtnAct-paginateDocumentsDashboard size-8  flex items-center justify-center">
-                                <div class="icn text-[#3D3D3D]">
-                                    <i class="fas fa-chevron-right"></i>
-                                </div>
-                            </div>
-                        </button>
-                    </div>
+                <div class="numOfPaginateDocumentsDashboard text-xs text-[#7D7D7D]">
+                    <p><span x-text="total">0</span> documents</p>
                 </div>
             </div>
         </div>
