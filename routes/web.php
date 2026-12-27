@@ -110,6 +110,13 @@ Route::prefix('drive')->name('drive.')->group( function() {
     
 });
 
+
+Route::prefix('/verify')->name('verify.')->group(function() {
+    Route::get('/', App\Livewire\App\Verify\Main::class)->name('main');
+});
+
+
+
 Route::get('s/{identifier}', function($identifier) {
     return redirect()->route('signed.v1.find', ['identifier' => $identifier]);
 })->name('qr_signed'); 

@@ -18,9 +18,9 @@
             'bgNav' => 'bg-gradient-to-r from-[#297DDE] to-[#004DA6]',
             'icon' => 'fas fa-file-circle-check',
             'iconColor' => 'text-white',
-            'routeNav' => '#',
+            'routeNav' => route('verify.main'),
             'activeRoute' => '',
-            'wireNavigate' => true,
+            'wireNavigate' => false,
         ),
     ];
 @endphp
@@ -34,7 +34,12 @@
                 "
             role="link"
             aria-label="Navigate to {{ ucwords($itmNavAdditionalSidebar->descNav) }}"
-            {{ $itmNavAdditionalSidebar->wireNavigate ? 'wire:navigate' : '' }}>
+            @if ($itmNavAdditionalSidebar->wireNavigate)
+            wire:navigate
+            @else
+            target="_blank" rel="noopener noreferrer"
+            @endif
+            >
                 
             <div class="
                 c{{ ucfirst(implode('', explode(' ', $itmNavAdditionalSidebar->titleNav))) }}FieldDashboard 
