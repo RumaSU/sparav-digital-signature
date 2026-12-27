@@ -114,7 +114,15 @@ return [
             'visibility' => 'private',
             'throw' => false,
             'report' => false,
-        ]
+        ],
+        
+        'temp_cert' => [
+            'driver' => 'local',
+            'root' => storage_path('app/temp/cert'),
+            'visibility' => 'private',
+            'throw' => false,
+            'report' => false,
+        ],
 
     ],
 
