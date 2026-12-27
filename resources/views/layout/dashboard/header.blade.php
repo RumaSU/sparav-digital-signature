@@ -9,7 +9,7 @@
                 {{-- <div class="txHomeDashboard poppins-semibold text-[#FFD700]"> --}}
                 <div class="txHomeDashboard -space-y-1.5">
                     <div class="mainTitleApp poppins-semibold text-2xl">
-                        <h1>Paravue</h1>
+                        <h1>Sparav</h1>
                     </div>
                     {{-- <div class="additionalTitleApp text-sm">
                         <p>Lorem Ipsum</p>

@@ -49,7 +49,7 @@
         <div class="c-header flex items-center justify-between">
             <div class="mainText">
                 <div class="textHeader text-xl font-semibold">
-                    <h2>Paravue</h2>
+                    <h2>Sparav</h2>
                 </div>
             </div>
             
