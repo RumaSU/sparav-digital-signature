@@ -120,7 +120,8 @@ class View extends Controller
         $mime = $fileDisk->mime_type;
         $extensions = MimeTypes::getDefault()->getExtensions($mime);
         $ext = $fileDisk->extension ?? $extensions[0] ?? 'bin';
-        $filename = "{$findEntity->file_client_name}." . $ext;
+        $clientName = $findEntity->file_client_name;
+        $filename = str_ends_with(strtolower($clientName), '.' . strtolower($ext)) ? $clientName : $clientName . '.' . $ext;
         
         return response()->stream(function () use ($storage, $fileDisk) {
             $stream = $storage->readStream($fileDisk->path);

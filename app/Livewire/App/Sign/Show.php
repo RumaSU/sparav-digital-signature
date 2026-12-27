@@ -92,7 +92,8 @@ class Show extends Component
         $this->is_owner = SignServices::is_owner($id_document, Auth::user()->id_user);
         
         $filename = $this->file_entity->file_client_name;
-        $this->filename = $filename . "." . $this->file_entity->extension ?? MimeTypes::getDefault()->getExtensions($this->file_disk_entity->mime_type)[0];
+        $ext = $this->file_entity->extension ?: (MimeTypes::getDefault()->getExtensions($this->file_disk_entity->mime_type)[0] ?? 'pdf');
+        $this->filename = str_ends_with(strtolower($filename), '.' . strtolower($ext)) ? $filename : $filename . '.' . $ext;
 
     }
     
