@@ -79,7 +79,7 @@ class Finalize extends Component
         $identifier = $this->generateIdentifier($event['id_signature_type'], $token);
         $qrImage = $this->generateQrImage($identifier);
         
-        $this->applySignatureVisual($event['sign_info'], $qrImage, $event['id_signature_type'] ?? null);
+        $this->applySignatureVisual($event['sign_info'], $qrImage);
         $this->applyMetadata($identifier, $request);
         
         usleep(75 * 1000);
@@ -560,67 +560,27 @@ class Finalize extends Component
         // return compact('extension', 'imgData');
     }
     
-    protected function applySignatureVisual($signInfo, $qrImage, $idSignatureType = null) {
+    protected function applySignatureVisual($signInfo, $qrImage) {
         $this->streamStep('Apply Signature', 'Applying signature to document');
         if ($this->totalPage > 1) {
             $this->pdf->setPage($signInfo['page']);
         }
 
-        $drawing = $idSignatureType
-            ? ModelUtils::createInstanceModel(\App\Models\Signatures\SignatureDrawings::class)
-                ->query()
-                ->where('id_signature_type', '=', $idSignatureType)
-                ->where('variant', '=', \App\Enums\Signatures\Variant::ORIGINAL->value)
-                ->first()
-            : null;
-
-        if ($drawing && !empty($drawing->base64_data)) {
-            $rawBase64 = (string) $drawing->base64_data;
-            if (str_starts_with($rawBase64, 'data:')) {
-                $commaPos = strpos($rawBase64, ',');
-                $binary = base64_decode($commaPos !== false ? substr($rawBase64, $commaPos + 1) : $rawBase64);
-            } else {
-                $binary = base64_decode($rawBase64);
-            }
-            $ext = str_contains(strtolower($drawing->mime_type ?? ''), 'jpeg') ? 'JPG' : 'PNG';
-
-            $stampW = (float) $signInfo['qrSize']['width'];
-            $stampH = (float) $signInfo['qrSize']['height'];
-            $maxW = max(10.0, (float) $this->pdf->getPageWidth() - (float) $signInfo['x'] - 5);
-            if ($stampW > $maxW) {
-                $ratio = $maxW / $stampW;
-                $stampW = $maxW;
-                $stampH *= $ratio;
-            }
-
-            $this->pdf->Image(
-                '@' . $binary,
-                $signInfo['x'],
-                $signInfo['y'],
-                $stampW,
-                $stampH,
-                $ext
-            );
-
-            $qrSizeMm = 18;
-            $this->pdf->Image(
-                $qrImage['imgData'],
-                $signInfo['x'],
-                $signInfo['y'] + $stampH + 2,
-                $qrSizeMm,
-                $qrSizeMm,
-                strtoupper($qrImage['extension'])
-            );
-
-            return;
+        $stampW = (float) $signInfo['qrSize']['width'];
+        $stampH = (float) $signInfo['qrSize']['height'];
+        $maxW = max(10.0, (float) $this->pdf->getPageWidth() - (float) $signInfo['x'] - 5);
+        if ($stampW > $maxW) {
+            $ratio = $maxW / $stampW;
+            $stampW = $maxW;
+            $stampH *= $ratio;
         }
 
         $this->pdf->Image(
             $qrImage['imgData'],
             $signInfo['x'],
             $signInfo['y'],
-            $signInfo['qrSize']['width'],
-            $signInfo['qrSize']['height'],
+            $stampW,
+            $stampH,
             strtoupper($qrImage['extension'])
         );
     }
